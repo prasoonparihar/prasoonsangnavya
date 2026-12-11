@@ -34,7 +34,7 @@ jobs:
           # The full-length song is larger than Git's 10 MB per-file limit, so it is
           # fetched here from the CDN using the same pointer the invitation imports.
           song_url=$(node -e 'const p=require("./src/assets/mangal-rang.m4a.asset.json");process.stdout.write(p.url)')
-          curl -fsSL "https://peacock-palace-wedding-invitation.lovable.app${song_url}" -o media/mangal-rang.m4a
+          curl -fsSL "https://prasoonsangnavya.lovable.app${song_url}" -o media/mangal-rang.m4a
           cp -r media dist/client/media
           touch dist/client/.nojekyll
           find dist/client -type f \( -name '*.html' -o -name '*.js' -o -name '*.css' \) -print0 |
