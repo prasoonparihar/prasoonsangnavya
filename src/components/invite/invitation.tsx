@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { useRef, useState } from "react";
@@ -63,6 +64,31 @@ export function Invitation({ lang }: { readonly lang: Lang }): JSX.Element {
           className={`relative min-h-screen bg-velvet-deep ${lang === "hi" ? "lang-hi" : ""}`}
         >
           <MusicPlayer />
+          <nav
+            aria-label={lang === "en" ? "Invitation language" : "निमंत्रण की भाषा"}
+            className="fixed left-3 top-3 z-[70] flex rounded-full border border-gold/60 bg-velvet-deep/90 p-1 shadow-glow backdrop-blur-sm"
+          >
+            <Link
+              to="/"
+              aria-label="English invitation"
+              aria-current={lang === "en" ? "page" : undefined}
+              className={`rounded-full px-3 py-1.5 font-display text-[11px] tracking-[0.12em] transition-colors ${
+                lang === "en" ? "bg-gold text-velvet-deep" : "text-gold-bright"
+              }`}
+            >
+              English
+            </Link>
+            <Link
+              to="/hindi"
+              aria-label="हिंदी निमंत्रण"
+              aria-current={lang === "hi" ? "page" : undefined}
+              className={`rounded-full px-3 py-1.5 font-display text-[11px] tracking-[0.12em] transition-colors ${
+                lang === "hi" ? "bg-gold text-velvet-deep" : "text-gold-bright"
+              }`}
+            >
+              हिंदी
+            </Link>
+          </nav>
           <AnimatePresence mode="wait">
             {stage === "envelope" && (
               <EnvelopeAct
